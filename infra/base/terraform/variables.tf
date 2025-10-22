@@ -12,7 +12,7 @@ variable "region" {
 
 variable "eks_cluster_version" {
   description = "EKS Cluster version"
-  default     = "1.33"
+  default     = "1.34"
   type        = string
 }
 
@@ -87,7 +87,6 @@ DESC
     kube-proxy                      = true
     vpc-cni                         = true
     eks-pod-identity-agent          = true
-    aws-ebs-csi-driver              = true
     metrics-server                  = true
     eks-node-monitoring-agent       = true
     amazon-cloudwatch-observability = true
@@ -141,11 +140,6 @@ variable "enable_kube_prometheus_stack" {
   type        = bool
   default     = false
 }
-variable "enable_kubecost" {
-  description = "Enable Kubecost addon"
-  type        = bool
-  default     = false
-}
 variable "enable_ai_ml_observability_stack" {
   description = "Enable AI/ML observability addon"
   type        = bool
@@ -161,11 +155,6 @@ variable "enable_argo_events" {
   type        = bool
   default     = false
 }
-variable "enable_argocd" {
-  description = "Enable ArgoCD addon"
-  type        = bool
-  default     = true
-}
 variable "enable_mlflow_tracking" {
   description = "Enable MLFlow Tracking"
   type        = bool
@@ -173,11 +162,6 @@ variable "enable_mlflow_tracking" {
 }
 variable "enable_jupyterhub" {
   description = "Enable JupyterHub"
-  type        = bool
-  default     = false
-}
-variable "enable_volcano" {
-  description = "Enable Volcano"
   type        = bool
   default     = false
 }
@@ -446,6 +430,18 @@ variable "ami_family" {
     condition     = var.ami_family == "bottlerocket" || var.ami_family == "al2023"
     error_message = "The ami_family must be set to either \"bottlerocket\" or \"al2023\"."
   }
+}
+
+variable "karpenter_version" {
+  description = "Karpenter version"
+  type        = string
+  default     = "1.8.1"
+}
+
+variable "karpenter_additional_ec2nodeclassnames" {
+  description = "Additional EC2 NodeClass Names"
+  type        = list(string)
+  default     = []
 }
 
 # S3 Model Storage Variables
