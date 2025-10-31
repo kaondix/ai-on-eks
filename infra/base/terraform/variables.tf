@@ -141,6 +141,11 @@ variable "enable_kube_prometheus_stack" {
   type        = bool
   default     = false
 }
+variable "enable_external_dns" {
+  description = "Enable External DNS"
+  type        = bool
+  default     = false
+}
 variable "enable_kubecost" {
   description = "Enable Kubecost addon"
   type        = bool
@@ -327,6 +332,20 @@ variable "enable_cert_manager" {
 # Slinky Slurm Operator
 variable "enable_slurm_operator" {
   description = "Enable slurm-operator addon"
+  type        = bool
+  default     = false
+}
+
+# Langfuse
+variable "enable_langfuse" {
+  description = "Enable langfuse addon"
+  type        = bool
+  default     = false
+}
+
+# Gitlab
+variable "enable_gitlab" {
+  description = "Enable gitlab addon"
   type        = bool
   default     = false
 }

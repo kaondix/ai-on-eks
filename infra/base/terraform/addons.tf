@@ -1,8 +1,13 @@
 # Use this data source to get the ARN of a certificate in AWS Certificate Manager (ACM)
 data "aws_acm_certificate" "issued" {
-  count    = var.jupyter_hub_auth_mechanism != "dummy" ? 1 : 0
+  count    = var.jupyter_hub_auth_mechanism != "dummy" || var.acm_certificate_domain != "" ? 1 : 0
   domain   = var.acm_certificate_domain
   statuses = ["ISSUED"]
+}
+
+data "aws_route53_zone" "hosted_zone_id" {
+  count = var.acm_certificate_domain != "" ? 1 : 0
+  name  = var.acm_certificate_domain
 }
 
 locals {
@@ -92,6 +97,9 @@ module "eks_blueprints_addons" {
       value = var.enable_service_mutator_webhook
     }]
   }
+
+  enable_external_dns            = var.enable_external_dns
+  external_dns_route53_zone_arns = ["arn:aws:route53:::hostedzone/${data.aws_route53_zone.hosted_zone_id[0].zone_id}"]
 
   #---------------------------------------
   # Ingress Nginx Add-on
