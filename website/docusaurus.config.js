@@ -73,8 +73,8 @@ const config = {
                     src: 'img/header-icon.png',
                 },
                 items: [
-                    {type: 'doc', docId: 'infra/index', position: 'left', label: 'Infrastructure'},
-                    {type: 'doc', docId: 'blueprints/index', position: 'left', label: 'Blueprints'},
+                    {type: 'doc', docId: 'infra/inference-ready-cluster', position: 'left', label: 'Infrastructure'},
+                    {type: 'doc', docId: 'blueprints/inference/inference-charts', position: 'left', label: 'Inference'},
                     {type: 'doc', docId: 'guidance/index', position: 'left', label: 'Guidance'},
                     {href: 'https://github.com/awslabs/ai-on-eks', label: 'GitHub', position: 'right'},
                 ],
