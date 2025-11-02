@@ -113,7 +113,7 @@ module "eks_blueprints_addons" {
     }
   }
   karpenter = {
-    chart_version       = "1.4.0"
+    chart_version       = "1.6.3"
     repository_username = data.aws_ecrpublic_authorization_token.token.user_name
     repository_password = data.aws_ecrpublic_authorization_token.token.password
     source_policy_documents = [
@@ -615,9 +615,28 @@ data "aws_iam_policy_document" "karpenter_controller_policy" {
     actions = [
       "ec2:RunInstances",
       "ec2:CreateLaunchTemplate",
+      "ec2:CreateFleet",
+      "ec2:DescribeCapacityReservations",
+      "ec2:DescribeCapacityReservationFleets",
     ]
     resources = ["*"]
     effect    = "Allow"
     sid       = "KarpenterControllerAdditionalPolicy"
+  }
+
+  statement {
+    actions = [
+      "iam:PassRole",
+      "iam:CreateInstanceProfile",
+      "iam:AddRoleToInstanceProfile",
+      "iam:RemoveRoleFromInstanceProfile",
+      "iam:DeleteInstanceProfile",
+    ]
+    resources = [
+      "arn:${local.partition}:iam::${local.account_id}:role/karpenter-*",
+      "arn:${local.partition}:iam::${local.account_id}:instance-profile/karpenter-*",
+    ]
+    effect = "Allow"
+    sid    = "KarpenterControllerIAMPolicy"
   }
 }
